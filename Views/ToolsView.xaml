@@ -1,0 +1,195 @@
+﻿<UserControl x:Class="SmartOptimizer.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:services="clr-namespace:SmartOptimizer.Services">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="{DynamicResource Tools_Title}" FontSize="28" FontWeight="SemiBold"/>
+            <TextBlock Text="{DynamicResource Tools_Desc}" FontSize="14" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="📝" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Hosts}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_HostsDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_HostsBtn}" Command="{Binding OpenHostsEditorCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="📡" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Ping}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_PingDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_PingBtn}" Command="{Binding CheckPingCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="🗑️" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Clean}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_CleanDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_CleanBtn}" Command="{Binding CleanTempCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="🎨" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Icons}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_IconsDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_IconsBtn}" Command="{Binding ClearIconCacheCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="🔄" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Explorer}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_ExplorerDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_ExplorerBtn}" Command="{Binding RestartExplorerCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="📦" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Updates}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_UpdatesDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_UpdatesBtn}" Command="{Binding ClearUpdateCacheCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="🛡️" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Sfc}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_SfcDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                        <Button Grid.Row="2" Content="{DynamicResource Tools_SfcBtn}" Command="{Binding SfcScanCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock Text="🌐" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="{DynamicResource Tools_Dns}" FontSize="15" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{DynamicResource Tools_DnsDesc}" FontSize="12.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+
+                        <UniformGrid Grid.Row="2" Columns="4">
+                            <Button Content="{DynamicResource Tools_DnsCF}" Command="{Binding ChangeDnsCommand}" CommandParameter="Cloudflare" Style="{StaticResource SecondaryButtonStyle}" Padding="4,0" Margin="0,0,4,0"/>
+                            <Button Content="{DynamicResource Tools_DnsGG}" Command="{Binding ChangeDnsCommand}" CommandParameter="Google" Style="{StaticResource SecondaryButtonStyle}" Padding="4,0" Margin="0,0,4,0"/>
+                            <Button Content="{DynamicResource Tools_DnsAG}" Command="{Binding ChangeDnsCommand}" CommandParameter="AdGuard" Style="{StaticResource SecondaryButtonStyle}" Padding="4,0" Margin="0,0,4,0"/>
+                            <Button Content="{DynamicResource Tools_DnsAuto}" Command="{Binding ChangeDnsCommand}" CommandParameter="Auto" Style="{StaticResource SecondaryButtonStyle}" Padding="4,0" Margin="0"/>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#07070B" CornerRadius="8" Height="165" Margin="0,16,0,16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource Nav_Logs}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="1" Content="📂" Command="{Binding OpenLogsFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" Height="24" Padding="6,0" FontSize="10"/>
+                </Grid>
+                <ListBox Grid.Row="1" Background="Transparent" BorderThickness="0" ItemsSource="{x:Static services:Logger.Entries}" FontFamily="Consolas" FontSize="11" Margin="10,0,10,10" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock TextWrapping="Wrap">
+                                <Run Text="{Binding Timestamp, StringFormat='HH:mm:ss'}" Foreground="#666680"/>
+                                <Run Text="[" Foreground="#666680"/>
+                                <Run Text="{Binding Level}" Foreground="{Binding Level, Converter={StaticResource LogLevelColor}}"/>
+                                <Run Text="]" Foreground="#666680"/>
+                                <Run Text="{Binding Message}" Foreground="#CCCCCC"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{Binding StatusText}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</UserControl>
