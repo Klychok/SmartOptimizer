@@ -17,7 +17,6 @@ namespace SmartOptimizer
     {
         private static bool _isBackupCreated = false;
 
-        // Автоматический бэкап реестра перед первыми изменениями
         private static void EnsureBackup()
         {
             if (_isBackupCreated) return;
@@ -104,8 +103,7 @@ namespace SmartOptimizer
             var result = new TweakResult();
             try
             {
-                EnsureBackup(); // Создаем бэкап перед первым изменением
-
+                EnsureBackup();
                 if (tweak.Type == TweakType.Command) RunCmd(tweak.CommandApply);
                 else if (tweak.Type == TweakType.Service)
                 {
@@ -124,7 +122,7 @@ namespace SmartOptimizer
             catch (Exception ex)
             {
                 result.Success = false;
-                result.ErrorMessage = $"Ошибка применения: {ex.Message}";
+                result.ErrorMessage = ex.Message;
             }
             return result;
         }
@@ -151,7 +149,7 @@ namespace SmartOptimizer
             catch (Exception ex)
             {
                 result.Success = false;
-                result.ErrorMessage = $"Ошибка отката: {ex.Message}";
+                result.ErrorMessage = ex.Message;
             }
             return result;
         }
@@ -208,7 +206,6 @@ namespace SmartOptimizer
             key.SetValue(tweak.ValueName, value, kind);
         }
 
-        // Добавлен таймаут 15 секунд для предотвращения зависаний
         public static void RunCmd(string cmd)
         {
             try
@@ -233,10 +230,10 @@ namespace SmartOptimizer
                     { CreateNoWindow = true, UseShellExecute = false };
 
                     using var process = Process.Start(psi);
-                    process?.WaitForExit(30000); // Больше времени для точки восстановления
+                    process?.WaitForExit(30000);
 
                     result.Success = process?.ExitCode == 0;
-                    if (!result.Success) result.ErrorMessage = "Не удалось создать точку. Включена ли защита системы?";
+                    if (!result.Success) result.ErrorMessage = "Не удалось создать точку восстановления.";
                 }
                 catch (Exception ex) { result.ErrorMessage = ex.Message; }
                 return result;

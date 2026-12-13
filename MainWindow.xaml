@@ -2,9 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
-        Title="SmartOptimizer ULTIMATE v3.0" Height="800" Width="1200"
+        Title="SmartOptimizer" Height="800" Width="1200"
         WindowStartupLocation="CenterScreen"
-        Background="#0A0A0F" Foreground="#FFFFFF"
+        Background="#09090E" Foreground="#FFFFFF"
         FontFamily="Segoe UI"
         WindowStyle="None" ResizeMode="CanMinimize">
 
@@ -13,10 +13,9 @@
     </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
-        <SolidColorBrush x:Key="BgDark" Color="#0A0A0F"/>
-        <SolidColorBrush x:Key="BgSidebar" Color="#12121A"/>
-        <SolidColorBrush x:Key="BgCard" Color="#1A1A24"/>
-        <SolidColorBrush x:Key="BgInput" Color="#2D2D3D"/>
+        <SolidColorBrush x:Key="BgDark" Color="#09090E"/>
+        <SolidColorBrush x:Key="BgSidebar" Color="#0E0E15"/>
+        <SolidColorBrush x:Key="BgInput" Color="#14141E"/>
         <SolidColorBrush x:Key="Accent" Color="#8A2BE2"/>
 
         <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
@@ -27,16 +26,30 @@
         <DropShadowEffect x:Key="NeonGlow" Color="#8A2BE2" BlurRadius="15" ShadowDepth="0" Opacity="0.8"/>
 
         <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource BgCard}"/>
-            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#171722" Offset="0.0"/>
+                        <GradientStop Color="#12121B" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="16"/>
             <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="BorderBrush" Value="#2D2D3D"/>
+            <Setter Property="BorderBrush" Value="#252536"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
-                    <Setter Property="Background" Value="#20202C"/>
+                    <Setter Property="Background">
+                        <Setter.Value>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#1C1C28" Offset="0.0"/>
+                                <GradientStop Color="#161620" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -57,7 +70,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bg" Property="Background" Value="#2D2D3D"/>
+                                <Setter TargetName="bg" Property="Background" Value="#1A1A24"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -68,8 +81,8 @@
 
         <Style x:Key="SidebarButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#CCCCCC"/>
-            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Foreground" Value="#A0A0B0"/>
+            <Setter Property="Padding" Value="15,12"/>
             <Setter Property="Margin" Value="10,2,10,2"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -77,13 +90,14 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}" BorderThickness="3,0,0,0" BorderBrush="Transparent">
                             <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#2D2D3D"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter TargetName="border" Property="Background" Value="#1A1A24"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -92,9 +106,8 @@
         </Style>
 
         <Style x:Key="CategoryFilterButton" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#888899"/>
-            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="#14141E"/>
+            <Setter Property="Foreground" Value="#A0A0B0"/>
             <Setter Property="Margin" Value="0,0,8,0"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -102,12 +115,13 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="15" BorderBrush="#2D2D3D" BorderThickness="1">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="16" BorderBrush="#262638" BorderThickness="1" Padding="14,7">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1A1A24"/>
+                                <Setter TargetName="border" Property="Background" Value="#1E1E2C"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Accent}"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -121,8 +135,8 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="CheckBox">
-                        <Border x:Name="bg" Width="40" Height="20" CornerRadius="10" Background="#444444">
-                            <Ellipse x:Name="knob" Width="14" Height="14" Fill="White" Margin="3,0,0,0">
+                        <Border x:Name="bg" Width="44" Height="22" CornerRadius="11" Background="#333344">
+                            <Ellipse x:Name="knob" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
                                 <Ellipse.RenderTransform>
                                     <TranslateTransform X="0"/>
                                 </Ellipse.RenderTransform>
@@ -135,7 +149,7 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="knob" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="20" Duration="0:0:0.15"/>
+                                            <DoubleAnimation Storyboard.TargetName="knob" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="22" Duration="0:0:0.15"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
@@ -178,16 +192,17 @@
         </Style>
 
         <Style TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Padding" Value="12,10"/>
             <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="42"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        <Border Background="#14141E" BorderBrush="#28283A" BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -201,8 +216,21 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Background="#0A0A0F" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
-            <TextBlock Text="⚡ SmartOptimizer ULTIMATE v3.0" Margin="20,0,0,0" VerticalAlignment="Center" Foreground="#666680" FontSize="12" FontWeight="SemiBold"/>
+        <Grid Grid.Row="0" Background="#09090E" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="SmartOptimizer" Margin="20,0,20,0" VerticalAlignment="Center" Foreground="#666680" FontSize="12" FontWeight="SemiBold"/>
+                <Button x:Name="UpdateBadgeBtn" Content="✨ Доступно обновление" Click="UpdateBadge_Click" Visibility="Collapsed" 
+                        Background="#8A2BE2" Foreground="White" BorderThickness="0" FontSize="11" FontWeight="Bold" Padding="10,4" Cursor="Hand" VerticalAlignment="Center">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="—" Click="Minimize_Click" Style="{StaticResource TitleBarButton}" FontSize="14"/>
                 <Button Content="✕" Click="Close_Click" Style="{StaticResource TitleBarButton}" FontSize="14"/>
@@ -215,7 +243,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Background="{StaticResource BgSidebar}" BorderBrush="#1F1F2A" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{StaticResource BgSidebar}" BorderBrush="#1E1E2E" BorderThickness="0,0,1,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -224,31 +252,53 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0" Margin="0,20,0,0">
-                        <TextBlock Text="НАВИГАЦИЯ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="20,10,0,5"/>
-                        <Button x:Name="BtnQuickStart" Content="⚡ Быстрый старт" Click="ShowQuickStart_Click" Style="{StaticResource SidebarButton}" Background="#1A1A24" Foreground="White"/>
-                        <Button x:Name="BtnSettings" Content="⚙️ Каталог настроек" Click="ShowSettings_Click" Style="{StaticResource SidebarButton}"/>
-                        <Button x:Name="BtnTools" Content="🧹 Инструменты" Click="ShowTools_Click" Style="{StaticResource SidebarButton}"/>
+                        <TextBlock Text="НАВИГАЦИЯ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="25,10,0,5"/>
+                        <Button x:Name="BtnQuickStart" Content="Быстрый старт" Click="ShowQuickStart_Click" Style="{StaticResource SidebarButton}" Background="#1A1A24" Foreground="White"/>
+                        <Button x:Name="BtnSettings" Content="Каталог настроек" Click="ShowSettings_Click" Style="{StaticResource SidebarButton}"/>
+                        <Button x:Name="BtnStartup" Content="Автозагрузка" Click="ShowStartup_Click" Style="{StaticResource SidebarButton}"/>
+                        <Button x:Name="BtnApps" Content="Приложения" Click="ShowApps_Click" Style="{StaticResource SidebarButton}"/>
+                        <Button x:Name="BtnTools" Content="Инструменты" Click="ShowTools_Click" Style="{StaticResource SidebarButton}"/>
 
-                        <TextBlock Text="БЕЗОПАСНОСТЬ И ПРЕСЕТЫ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="20,15,0,5"/>
-                        <Button Content="🛡️ Точка восстановления" Click="RestorePoint_Click" Style="{StaticResource SidebarButton}"/>
-                        <Button Content="🚀 Пресет: Максимум FPS" Click="FpsPreset_Click" Style="{StaticResource SidebarButton}"/>
+                        <TextBlock Text="БЕЗОПАСНОСТЬ И ПРЕСЕТЫ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="25,15,0,5"/>
+                        <Button Content="Точка восстановления" Click="RestorePoint_Click" Style="{StaticResource SidebarButton}"/>
+                        <Button Content="Пресет: Максимум FPS" Click="FpsPreset_Click" Style="{StaticResource SidebarButton}"/>
 
-                        <TextBlock Text="ПРОФИЛИ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="20,15,0,5"/>
-                        <Button Content="💾 Сохранить профиль" Click="ExportProfile_Click" Style="{StaticResource SidebarButton}"/>
-                        <Button Content="📂 Загрузить профиль" Click="ImportProfile_Click" Style="{StaticResource SidebarButton}"/>
+                        <TextBlock Text="ПРОФИЛИ" Foreground="#666680" FontSize="11" FontWeight="Bold" Margin="25,15,0,5"/>
+                        <Button Content="Сохранить профиль" Click="ExportProfile_Click" Style="{StaticResource SidebarButton}"/>
+                        <Button Content="Загрузить профиль" Click="ImportProfile_Click" Style="{StaticResource SidebarButton}"/>
                     </StackPanel>
 
                     <StackPanel Grid.Row="2" Margin="0,0,0,20">
-                        <Button Content="✅ Применить выбранное" x:Name="ApplyBtn" Click="ApplyBtn_Click" Style="{StaticResource SidebarButton}" Background="#2D2D3D" Foreground="#CCCCCC" FontWeight="Bold" HorizontalContentAlignment="Center"/>
-                        <Button Content="🔄 Откатить всё" Click="RevertBtn_Click" Style="{StaticResource SidebarButton}" HorizontalContentAlignment="Center"/>
+                        <Button Content="Применить выбранное" x:Name="ApplyBtn" Click="ApplyBtn_Click" Style="{StaticResource SidebarButton}" Background="#2D2D3D" Foreground="#CCCCCC" FontWeight="Bold" HorizontalContentAlignment="Center"/>
+
+                        <Button Content="Откатить всё" Click="RevertBtn_Click" Background="Transparent" BorderBrush="#2D2D3F" BorderThickness="1" Foreground="#CCCCCC" Padding="15,10" Margin="10,2,10,2" FontSize="13" Cursor="Hand" HorizontalContentAlignment="Center">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="10" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#1A1A24"/>
+                                            <Setter TargetName="border" Property="BorderBrush" Value="#4D4D6F"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
                         <TextBlock x:Name="UnsavedText" Text="Есть несохраненные изменения" Foreground="#FFB300" FontSize="11" TextAlignment="Center" Margin="0,10,0,0" Visibility="Collapsed"/>
                     </StackPanel>
                 </Grid>
             </Border>
 
             <Grid Grid.Column="1">
+
                 <Grid x:Name="QuickStartPanel" Margin="30" Visibility="Visible">
                     <Border Style="{StaticResource Card}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="600" Padding="40">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Opacity="0.6"/>
+                        </Border.Effect>
                         <StackPanel HorizontalAlignment="Center">
                             <TextBlock Text="Готовы к оптимизации?" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
                             <TextBlock Text="Программа автоматически применит все безопасные твики и очистит мусор." FontSize="14" Foreground="#888899" HorizontalAlignment="Center" Margin="0,10,0,30" TextAlignment="Center" TextWrapping="Wrap"/>
@@ -267,7 +317,7 @@
                                 <TextBlock x:Name="QuickPercentText" Text="0%" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
 
-                            <Button x:Name="OneClickBtn" Content="⚡ ОПТИМИЗИРОВАТЬ ВСЁ В 1 КЛИК" Click="OneClickOptimize_Click" 
+                            <Button x:Name="OneClickBtn" Content="ОПТИМИЗИРОВАТЬ ВСЁ В 1 КЛИК" Click="OneClickOptimize_Click" 
                                     Background="{StaticResource AccentGradient}" Foreground="White" FontSize="18" FontWeight="Bold"
                                     Height="60" Width="400" Cursor="Hand" BorderThickness="0">
                                 <Button.Template>
@@ -308,8 +358,8 @@
                             <TextBlock Text="Каталог настроек" FontSize="28" FontWeight="SemiBold"/>
                             <TextBlock Text="Тонкая настройка системы." FontSize="14" Foreground="#888899" Margin="0,4,0,0"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Background="#1A1A24" CornerRadius="8" Padding="15,10" VerticalAlignment="Center" BorderBrush="#2D2D3D" BorderThickness="1">
-                            <TextBlock x:Name="ActiveCounterText" Text="⚡ Применено: 0 / 0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+                        <Border Grid.Column="1" Background="#1A1A24" CornerRadius="10" Padding="15,10" VerticalAlignment="Center" BorderBrush="#2D2D3F" BorderThickness="1">
+                            <TextBlock x:Name="ActiveCounterText" Text="Применено: 0 / 0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
                         </Border>
                     </Grid>
 
@@ -333,8 +383,8 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Grid Margin="0,0,15,0">
-                                <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Padding="10,8,30,8"/>
-                                <TextBlock Text="🔍 Поиск твиков..." Foreground="#666680" Margin="10,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Padding="12,0,30,0"/>
+                                <TextBlock Text="Поиск твиков..." Foreground="#666680" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -346,7 +396,7 @@
                                         </Style>
                                     </TextBlock.Style>
                                 </TextBlock>
-                                <Button x:Name="ClearSearchBtn" Content="✕" Click="ClearSearchBtn_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" Background="Transparent" BorderThickness="0" Foreground="#888899" Cursor="Hand" FontWeight="Bold" Visibility="Collapsed"/>
+                                <Button x:Name="ClearSearchBtn" Content="✕" Click="ClearSearchBtn_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" Background="Transparent" BorderThickness="0" Foreground="#888899" Cursor="Hand" FontWeight="Bold" Visibility="Collapsed"/>
                             </Grid>
                         </Grid>
 
@@ -376,7 +426,7 @@
                                             <StackPanel Grid.Column="0" Margin="0,0,20,0">
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                                     <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
-                                                    <Border Background="{Binding RiskColor}" CornerRadius="4" Padding="6,1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <Border Background="{Binding RiskColor}" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
                                                         <TextBlock Text="{Binding RiskText}" FontSize="10" FontWeight="Bold" Foreground="#000000"/>
                                                     </Border>
                                                 </StackPanel>
@@ -388,6 +438,141 @@
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="StartupPanel" Margin="30" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                        <TextBlock Text="Автозагрузка" FontSize="28" FontWeight="SemiBold"/>
+                        <TextBlock Text="Управление программами при старте Windows." FontSize="14" Foreground="#888899" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="1" x:Name="StartupListView" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <ContentPresenter />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                                                <Border Background="#252536" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Source}" FontSize="10" FontWeight="Bold" Foreground="#A0A0B0"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Path}" FontSize="12" Foreground="#666680" FontFamily="Consolas" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding IsEnabled, Mode=TwoWay}" Click="StartupToggle_Click" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                        <Button Grid.Column="2" Content="🗑️" Click="RemoveStartup_Click" Background="Transparent" BorderThickness="0" Foreground="#FF1744" FontSize="16" Cursor="Hand" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <Grid x:Name="AppsPanel" Margin="30" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Управление встроенными приложениями" FontSize="28" FontWeight="SemiBold"/>
+                            <TextBlock Text="Удаление рекламного и неиспользуемого мусора Windows." FontSize="14" Foreground="#888899" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Обновить список" Click="RefreshApps_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" VerticalAlignment="Center" BorderThickness="0" Padding="15,10"/>
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                        <Button Content="Выбрать весь рекламный хлам" Click="SelectJunkApps_Click" Style="{StaticResource CategoryFilterButton}" Background="#1A1A24" Foreground="White" Padding="15,8"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="2" x:Name="AppsListView" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <ContentPresenter />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                <TextBlock Text="{Binding DisplayName}" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                                                <Border Background="{Binding StatusColor}" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding StatusText}" FontSize="10" FontWeight="Bold" Foreground="Black"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Description}" FontSize="13" Foreground="#888899" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                            <TextBlock Text="{Binding WarningText}" FontSize="11" Foreground="#FFB300" TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                        <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding IsInstalled}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Grid Grid.Row="3" Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <ProgressBar x:Name="AppsProgressBar" Height="6" Background="#2D2D3D" Foreground="{StaticResource Accent}" Visibility="Collapsed" BorderThickness="0" Margin="0,0,20,5"/>
+                            <TextBlock x:Name="AppsStatusText" Foreground="{StaticResource Accent}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="1" Content="Удалить выбранные приложения" Click="DeleteSelectedApps_Click" 
+                                Style="{StaticResource SidebarButton}" Background="#FF1744" Foreground="White" FontWeight="Bold" 
+                                Padding="20,12" HorizontalContentAlignment="Center" BorderThickness="0"/>
                     </Grid>
                 </Grid>
 
@@ -411,10 +596,43 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="🗑️ Очистка мусора" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Быстрая смена DNS" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Ускоряет загрузку страниц и снижает пинг." FontSize="13" Foreground="#888899"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="Cloudflare" Tag="Cloudflare" Click="ChangeDns_Click" Style="{StaticResource CategoryFilterButton}" Background="#1A1A24" Foreground="White" Margin="3,0,3,0" Padding="10,6"/>
+                                        <Button Content="Google" Tag="Google" Click="ChangeDns_Click" Style="{StaticResource CategoryFilterButton}" Background="#1A1A24" Foreground="White" Margin="3,0,3,0" Padding="10,6"/>
+                                        <Button Content="AdGuard" Tag="AdGuard" Click="ChangeDns_Click" Style="{StaticResource CategoryFilterButton}" Background="#1A1A24" Foreground="White" Margin="3,0,3,0" Padding="10,6"/>
+                                        <Button Content="Авто" Tag="Auto" Click="ChangeDns_Click" Style="{StaticResource CategoryFilterButton}" Background="#1A1A24" Foreground="#FFB300" Margin="3,0,0,0" Padding="10,6"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Проверка пинга" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Асинхронная проверка отклика до DNS-серверов." FontSize="13" Foreground="#888899"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Проверить отклик" Click="CheckPing_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Очистка мусора" FontSize="16" FontWeight="SemiBold"/>
                                         <TextBlock Text="Удаление временных файлов (Temp) и корзины." FontSize="13" Foreground="#888899"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Очистить" Click="CleanTemp_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Очистить" Click="CleanTemp_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
                                 </Grid>
                             </Border>
 
@@ -425,10 +643,10 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="🌐 Сброс сети (DNS)" FontSize="16" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Очищает кэш DNS. Помогает при проблемах с интернетом." FontSize="13" Foreground="#888899"/>
+                                        <TextBlock Text="Сброс кэша иконок" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Лечит баги, когда иконки на рабочем столе белые." FontSize="13" Foreground="#888899"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Сбросить" Click="FlushDns_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Исправить" Click="ClearIconCache_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
                                 </Grid>
                             </Border>
 
@@ -439,10 +657,10 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="🖼️ Сброс кэша иконок" FontSize="16" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Лечит баги, когда иконки на рабочем столе белые или битые." FontSize="13" Foreground="#888899"/>
+                                        <TextBlock Text="Перезапуск Проводника" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Применяет изменения интерфейса без перезагрузки." FontSize="13" Foreground="#888899"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Исправить" Click="ClearIconCache_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Перезапустить" Click="RestartExplorer_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
                                 </Grid>
                             </Border>
 
@@ -453,24 +671,10 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="🔄 Перезапуск Проводника" FontSize="16" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Применяет изменения контекстного меню без перезагрузки ПК." FontSize="13" Foreground="#888899"/>
-                                    </StackPanel>
-                                    <Button Grid.Column="1" Content="Перезапустить" Click="RestartExplorer_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
-                                </Grid>
-                            </Border>
-
-                            <Border Style="{StaticResource Card}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="📦 Очистка кэша обновлений" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Очистка кэша обновлений" FontSize="16" FontWeight="SemiBold"/>
                                         <TextBlock Text="Удаляет скачанные файлы Windows Update." FontSize="13" Foreground="#888899"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Очистить" Click="ClearUpdateCache_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Очистить" Click="ClearUpdateCache_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
                                 </Grid>
                             </Border>
 
@@ -481,10 +685,10 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0">
-                                        <TextBlock Text="🛡️ Проверка целостности (SFC)" FontSize="16" FontWeight="SemiBold"/>
-                                        <TextBlock Text="Сканирует системные файлы Windows на наличие ошибок." FontSize="13" Foreground="#888899"/>
+                                        <TextBlock Text="Проверка целостности (SFC)" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Сканирует системные файлы Windows на ошибки." FontSize="13" Foreground="#888899"/>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Content="Запустить" Click="SfcScan_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Запустить" Click="SfcScan_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource BgInput}" Foreground="White" HorizontalContentAlignment="Center" BorderThickness="0" Padding="15,10"/>
                                 </Grid>
                             </Border>
 
@@ -500,9 +704,9 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="⚠️ Для применения некоторых настроек требуется перезагрузка." VerticalAlignment="Center" FontSize="14" Foreground="White"/>
-                        <Button Grid.Column="1" Content="Перезагрузить сейчас" Click="RestartNow_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource Accent}" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" HorizontalContentAlignment="Center"/>
-                        <Button Grid.Column="2" Content="Позже" Click="RestartLater_Click" Style="{StaticResource SidebarButton}" Background="Transparent" HorizontalContentAlignment="Center"/>
+                        <TextBlock Grid.Column="0" Text="Для применения некоторых настроек требуется перезагрузка." VerticalAlignment="Center" FontSize="14" Foreground="White"/>
+                        <Button Grid.Column="1" Content="Перезагрузить сейчас" Click="RestartNow_Click" Style="{StaticResource SidebarButton}" Background="{StaticResource Accent}" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" HorizontalContentAlignment="Center" BorderThickness="0"/>
+                        <Button Grid.Column="2" Content="Позже" Click="RestartLater_Click" Style="{StaticResource SidebarButton}" Background="Transparent" HorizontalContentAlignment="Center" BorderThickness="0"/>
                     </Grid>
                 </Border>
             </Grid>

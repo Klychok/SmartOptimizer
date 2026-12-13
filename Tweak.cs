@@ -20,7 +20,6 @@ namespace SmartOptimizer
         public string ValueName { get; set; } = "";
         public object? RecommendedValue { get; set; }
         public object? DefaultValue { get; set; }
-
         public bool DeleteKeyOnRevert { get; set; }
 
         public string ServiceName { get; set; } = "";
