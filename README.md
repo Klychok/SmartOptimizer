@@ -1,16 +1,16 @@
 <div align="center">
 
-# ⚡ SmartOptimizer v3.1
+# ⚡ SmartOptimizer v5.0
 
-**Портативный оптимизатор, твикер приватности, деблоатер и менеджер автозагрузки для Windows 10 / 11**  
-*Portable Windows 10 / 11 Optimizer, Privacy Tweaker, UWP Debloater & Startup Manager*
+**Системный комбайн, игровой ускоритель, твикер приватности и сетевой инспектор для Windows 10 / 11**  
+*All-in-One Windows 10 / 11 System Optimizer, Game Engine, Privacy Tweaker & Network Inspector*
 
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-8A2BE2?style=for-the-badge&logo=windows)
-![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=for-the-badge&logo=dotnet)
-![Release](https://img.shields.io/badge/Release-v3.1-00E676?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![Platform](https://shields.io)
+![Framework](https://shields.io)
+![Release](https://shields.io)
+![License](https://shields.io)
 
-[🇷🇺 Русский](#-о-проекте) • [🇺🇸 English](#-about) • [📥 Скачать v3.1 / Download](https://github.com/Klychok/SmartOptimizer/releases) • [📜 История версий](CHANGELOG.md)
+[🇷🇺 Русский](#-о-проекте) • [🇺🇸 English](#-about) • [📥 Скачать v5.0 / Download](https://github.com) • [📜 История версий](CHANGELOG.md)
 
 </div>
 
@@ -18,38 +18,39 @@
 
 ## 🇷🇺 О проекте
 
-**SmartOptimizer** — это лёгкий, прозрачный и полностью портативный инструмент с открытым исходным кодом для тонкой настройки **Windows 10 и Windows 11**. Программа не требует установки, не висит в фоновых процессах после закрытия и показывает точный ключ реестра или команду для каждой настройки.
+**SmartOptimizer v5.0** — это переработанный с нуля на чистую модульную архитектуру **MVVM** системный комбайн с открытым исходным кодом для тонкой настройки, мониторинга и игрового ускорения **Windows 10 и Windows 11**. Программа работает как единый автономный `.exe` файл с дизайном **Dark Glass** и использует нативные вызовы WinAPI без тормозного WMI.
 
 > ⚠️ **Предупреждение о Windows SmartScreen:**  
 > Поскольку программа является бесплатным open-source проектом без дорогостоящей коммерческой цифровой подписи, при первом запуске может появиться синее окно защиты **Microsoft Defender SmartScreen**. Чтобы запустить утилиту, нажмите **«Подробнее»** → **«Выполнить в любом случае»**. Весь исходный код полностью открыт в этом репозитории.
 
-### ✨ 6 встроенных модулей
+### ✨ Встроенные модули v5.0
 
-1. **⚡ Быстрый старт («В 1 клик»):**
-   * Мгновенное применение безопасных оптимизаций, очистка временных файлов и сброс DNS-кэша одной кнопкой.
-2. **🎛️ Каталог из 24 проверенных твиков (5 категорий):**
-   * **Приватность:** отключение телеметрии, рекламного ID, истории активности и рекомендаций в меню «Пуск».
+1. **🎮 Game Mode Engine (Игровой движок):**
+   * **Авто-детект полноэкранных игр** (DirectX 11/12, Vulkan) и поддержка пользовательского списка `.exe`.
+   * **Таймер высокого разрешения 0.5 мс** (`NtSetTimerResolution`) для снижения input lag и устранения микрофризов.
+   * **Авто-очистка Standby RAM** (`NtSetSystemInformation`) перед стартом игры без закрытия программ.
+   * **Максимальная производительность:** автоматическое включение скрытой схемы питания и повышение приоритета CPU / I/O диска.
+   * **Заморозка фоновых процессов** (`NtSuspendProcess`) на время игровой сессии с автоматическим откатом при выходе из игры.
+2. **⚡ Быстрый старт и живая телеметрия:**
+   * Мониторинг в реальном времени без WMI: загрузка CPU, память (`Активно / Standby / Свободно`), текущее разрешение таймера Windows и живой пинг.
+   * Мгновенная очистка **Standby RAM** и оптимизация системы в 1 клик.
+3. **🎛️ Каталог из 29 проверенных твиков (6 категорий):**
+   * **Приватность:** отключение телеметрии, рекламного ID, Copilot, виджетов, истории буфера и рекомендаций в «Пуске».
    * **Игры (FPS):** отключение VBS/HVCI и Power Throttling, включение Game Mode и HAGS, честная чувствительность мыши 1:1.
-   * **Сеть (Пинг):** отключение алгоритма Нейгла (`TCPNoDelay`) и резервирования пропускной способности QoS.
-   * **Службы:** безопасная остановка `SysMain` и индексации поиска.
-   * **Интерфейс:** возврат классического контекстного меню Windows 11, отключение лишних анимаций и залипания клавиш.
-3. **🚀 Менеджер автозагрузки:**
-   * Сканирование программ при старте системы из веток `HKCU` и `HKLM`, удобное отключение или полное удаление лишних записей.
-4. **📦 Деблоатер UWP-приложений:**
-   * Безопасное удаление предустановленного хлама Windows 10/11 (Новости, Погода, Cortana, Clipchamp, Teams, OneDrive и др.) с защитой критически важных системных компонентов.
-5. **🌐 Сетевые и системные инструменты:**
-   * **Быстрая смена DNS в 1 клик:** переключение активного адаптера на `Cloudflare (1.1.1.1)`, `Google (8.8.8.8)`, `AdGuard DNS` или возврат на `Авто (DHCP)`.
-   * **Тест пинга:** проверка реальной сетевой задержки в миллисекундах (`мс`).
-   * **Обслуживание системы:** очистка `%temp%`, сброс кэша обновлений Windows, перезапуск Проводника и проверка целостности файлов (`sfc /scannow`).
-6. **🛡️ Система безопасности и автообновления:**
-   * Автоматическое создание `.reg`-бэкапов в папке `Backups` перед любыми изменениями.
-   * Создание точки восстановления Windows в 1 клик.
-   * Экспорт и импорт пользовательских профилей настроек (`.json`).
-   * Тихая проверка выхода новых версий прямо из GitHub Releases.
+   * **Сеть (Пинг):** отключение алгоритма Нейгла (`TCPNoDelay`) и резервирования QoS.
+   * **Службы, Система и Интерфейс:** отключение `SysMain`, гибернации, классическое контекстное меню Windows 11, ускорение завершения служб.
+4. **⏪ Центр отката транзакций:**
+   * История всех применённых изменений в формате **`Было ➔ Стало`** с возможностью точечно откатить любой отдельный твик.
+5. **🌐 Сетевой инспектор и инструменты:**
+   * Просмотр активных TCP/UDP подключений процессов и блокировка фонового трафика в 1 клик через Брандмауэр Windows.
+   * Быстрая смена DNS (`Cloudflare`, `Google`, `AdGuard`, `Авто`), редактор `hosts`, очистка `%temp%`, кэша иконок и обновлений, `sfc /scannow`.
+6. **🚀 Автозагрузка, деблоатер UWP и установка софта (`winget`):**
+   * Управление автозагрузкой реестра (`HKCU`/`HKLM`) и планировщиком задач.
+   * Безопасное удаление предустановленных UWP-приложений и OneDrive, а также тихая установка нужного софта через `winget`.
 
 ### 🚀 Как начать
-1. Скачайте актуальный **`SmartOptimizer.exe`** в разделе **[Releases](https://github.com/Klychok/SmartOptimizer/releases)**.
-2. Запустите файл (потребуются права Администратора для работы с системным реестром).
+1. Скачайте актуальный **`SmartOptimizer.exe`** в разделе **[Releases](https://github.com)**.
+2. Запустите файл (потребуются права Администратора для работы с системным реестром и WinAPI).
 3. Нажмите **«Оптимизировать в 1 клик»** или настройте каждый модуль вручную.
 
 ### ❓ Частые вопросы (FAQ)
@@ -57,30 +58,30 @@
 <details>
 <summary><b>Как откатить изменения, если что-то пошло не так?</b></summary>
 <br>
-Рядом с <code>SmartOptimizer.exe</code> автоматически создаётся папка <code>Backups</code>, куда перед каждым изменением сохраняются <code>.reg</code>-файлы исходных значений. Также в программе есть кнопка <b>«Откатить всё»</b> и функция создания системной точки восстановления Windows.
+В программе встроен <b>Центр отката транзакций</b>, где можно отменить любое конкретное действие по отдельности. Кроме того, рядом с <code>SmartOptimizer.exe</code> создаётся папка <code>Backups</code> с <code>.reg</code>-бэкапами, а в боковом меню есть кнопка создания системной точки восстановления Windows.
 </details>
 
 <details>
 <summary><b>Нашли ошибку или есть идея для новой функции?</b></summary>
 <br>
-Создайте обращение во вкладке <a href="https://github.com/Klychok/SmartOptimizer/issues">Issues</a> — это поможет сделать следующие версии ещё лучше!
+Создайте обращение во вкладке <a href="https://github.com">Issues</a> — это поможет сделать следующие версии ещё лучше!
 </details>
 
 ---
 
 ## 🇺🇸 About
 
-**SmartOptimizer** is a lightweight, transparent, and portable open-source tweaking utility for **Windows 10 and Windows 11**. It runs as a single executable with zero background services and displays the exact registry path or command behind every tweak.
+**SmartOptimizer v5.0** is a completely rewritten, modular **MVVM** system optimization suite, game booster, and privacy tweaker for **Windows 10 and Windows 11**. It runs as a single portable `.exe` with a **Dark Glass** UI and uses native WinAPI calls without slow WMI queries.
 
 ### ✨ Key Modules
-* **⚡ 1-Click Optimization:** instant safe system tuning, temporary files cleanup, and DNS cache flush.
-* **🎛️ 24 Verified Tweaks:** Privacy, Gaming (FPS boost), Network (low latency), Windows Services, and UI tweaks.
-* **🚀 Startup Manager:** view, toggle, and remove Windows startup programs from `HKCU` and `HKLM`.
-* **📦 UWP App Debloater:** safely remove pre-installed Windows bloatware and OneDrive while protecting core system apps.
-* **🌐 Network & System Tools:** 1-click DNS switcher (`Cloudflare`, `Google`, `AdGuard`, `DHCP`), latency ping test, `%temp%` cleaner, Explorer restart, and `sfc /scannow`.
-* **🛡️ Safety & Updates:** automatic `.reg` backups in the `Backups` folder, System Restore Point creation, `.json` profiles, and built-in GitHub update checker.
+* **🎮 Game Mode Engine:** auto-detects fullscreen games (DirectX/Vulkan) or custom `.exe` lists, sets **0.5 ms** Windows timer resolution (`NtSetTimerResolution`), purges **Standby RAM**, activates Ultimate Performance power plan, boosts CPU/IO priority, and suspends background resource hogs during gameplay.
+* **⚡ Live Telemetry & 1-Click Boost:** real-time CPU load, `Active / Standby / Free` RAM breakdown with 1-click Standby cleaner, live timer resolution readout, and ping monitor.
+* **🎛️ 29 Verified Tweaks:** Privacy, Gaming (FPS boost), Network (low latency), Services, System, and UI tweaks with instant `RU / EN` switching.
+* **⏪ Transaction History & Rollback:** `Before ➔ After` change log allowing single-tweak rollback at any time.
+* **🌐 Network Inspector & Tools:** real-time process TCP/UDP monitor with 1-click Windows Firewall outbound blocker, 1-click DNS switcher (`Cloudflare`, `Google`, `AdGuard`, `Auto`), `hosts` editor, `%temp%` cleaner, and `sfc /scannow`.
+* **🚀 Startup Manager, UWP Debloater & Winget Installer:** manage registry/scheduled startup items, safely remove pre-installed Windows bloatware/OneDrive, and install essential apps silently via `winget`.
 
 ### 🚀 Quick Start
-1. Download the latest **`SmartOptimizer.exe`** from **[Releases](https://github.com/Klychok/SmartOptimizer/releases)**.
+1. Download the latest **`SmartOptimizer.exe`** from **[Releases](https://github.com)**.
 2. Run the executable as Administrator.
 3. Click **1-Click Optimize** or configure individual modules manually.
